@@ -1,0 +1,22 @@
+services:
+  wg-easy:
+    environment:
+      - LANG=en
+      - WG_HOST=${WG_HOST}
+      - WG_PORT=${WG_PORT}
+      - WG_ALLOWED_IPS=${WG_ALLOWED}
+      - WG_PRE_UP=iptables -I FORWARD -i %i -j ACCEPT; iptables -I FORWARD -o %i -j ACCEPT; iptables -t nat -I POSTROUTING -o eth0 -j MASQUERADE
+    image: ghcr.io/wg-easy/wg-easy
+    container_name: wg-easy
+    volumes:
+      - ./etc_wireguard:/etc/wireguard
+    ports:
+      - "52821:51821/udp"
+      - "52822:51821/tcp"
+    restart: unless-stopped
+    cap_add:
+      - NET_ADMIN
+      - SYS_MODULE
+    sysctls:
+      - net.ipv4.ip_forward=1
+      - net.ipv4.conf.all.src_valid_mark=1

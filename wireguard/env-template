@@ -1,0 +1,3 @@
+WG_HOST= # public ip/domain
+WG_PORT= # port
+WG_ALLOWED_IPS= # internal subnets allowed
