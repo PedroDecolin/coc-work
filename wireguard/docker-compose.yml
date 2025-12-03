@@ -4,7 +4,7 @@ services:
       - LANG=en
       - WG_HOST=${WG_HOST}
       - WG_PORT=${WG_PORT}
-      - WG_ALLOWED_IPS=${WG_ALLOWED}
+      - WG_ALLOWED_IPS=${WG_ALLOWED_IPS}
       - WG_PRE_UP=iptables -I FORWARD -i %i -j ACCEPT; iptables -I FORWARD -o %i -j ACCEPT; iptables -t nat -I POSTROUTING -o eth0 -j MASQUERADE
     image: ghcr.io/wg-easy/wg-easy
     container_name: wg-easy
